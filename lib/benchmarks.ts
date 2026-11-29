@@ -56,8 +56,8 @@ export const TESTS: Test[] = [
     input: "50 KB",
     bytes: KB_50,
     rows: [
-      row("rbx-cryptography", 165.62),
-      row("EncodingService", 40.62),
+      row("rbx-cryptography", 40.62),
+      row("rbx-cryptography Luau", 165.62),
       row("CryptographyService", 2371.05),
       row("Dekkonot", 705.89),
     ],
@@ -67,8 +67,8 @@ export const TESTS: Test[] = [
     input: "50 KB",
     bytes: KB_50,
     rows: [
-      row("rbx-cryptography", 47.09),
-      row("EncodingService", 21.01),
+      row("rbx-cryptography", 21.01),
+      row("rbx-cryptography Luau", 47.09),
     ],
   },
   {
