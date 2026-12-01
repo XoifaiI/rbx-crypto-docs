@@ -8,7 +8,7 @@ Look up what each module has.
 ```luau
 local Cryptography = require(ReplicatedStorage.Cryptography)
 
-local Hex: string, Digest: buffer = Cryptography.Hashing.SHA2.SHA256(Message)
+local Digest: buffer = Cryptography.Hashing.SHA2.SHA256(Message)
 ```
 
 Every function is typed. Every argument that takes bytes takes a `buffer`. A bad argument you control, like a key or an option, errors and names it: `Key must be exactly 32 bytes long, got 16 bytes`. Data you received, like a signature, a ciphertext, a nonce or someone else's public key, never errors: the wrong type or length gives `false` or `nil` like any other bad data, so a client can't make your server error by sending something odd.
@@ -25,40 +25,38 @@ Every function is typed. Every argument that takes bytes takes a `buffer`. A bad
 
 ## Hashing
 
-Every hash gives back `(Hex: string, Digest: buffer)`.
+Every hash gives back its digest as a `buffer`. With `AsHex` set to `true`, it gives back the hex instead. `buffer.tostring` turns it into a string.
 
 | Function | What it does |
 | --- | --- |
-| `SHA2.SHA224(Message)` | SHA-224. 28 bytes. |
-| `SHA2.SHA256(Message)` | SHA-256. 32 bytes. |
-| `SHA2.SHA384(Message)` | SHA-384. 48 bytes. |
-| `SHA2.SHA512(Message)` | SHA-512. 64 bytes. |
-| `SHA3.SHA3_224(Message)` | SHA3-224. 28 bytes. |
-| `SHA3.SHA3_256(Message)` | SHA3-256. 32 bytes. |
-| `SHA3.SHA3_384(Message)` | SHA3-384. 48 bytes. |
-| `SHA3.SHA3_512(Message)` | SHA3-512. 64 bytes. |
-| `SHA3.SHAKE128(Message, OutputBytes)` | SHAKE128, `OutputBytes` long. |
-| `SHA3.SHAKE256(Message, OutputBytes)` | SHAKE256, `OutputBytes` long. |
-| `Blake3.Digest(Message, Length?)` | BLAKE3. 32 bytes, or `Length`. |
-| `Blake3.DigestBuffer(Message, Length?)` | The same, giving only the buffer. |
-| `Blake3.DigestKeyed(Message, Key, Length?)` | Keyed BLAKE3. `Key` is 32 bytes. |
-| `Blake3.DeriveKey(Context)` | Gives back a function, `(Material, Length?) -> (string, buffer)`, that derives keys for this context. |
-| `Blake2b.Digest(Message, Length?, Key?)` | BLAKE2b. 64 bytes, or `Length` from 1 to 64. `Key` is 1 to 64 bytes. |
-| `Blake2b.DigestBuffer(Message, Length?, Key?)` | The same, giving only the buffer. |
-| `MD5(Message, Salt?)` | MD5. 16 bytes. `Salt` is added to the end of the message. |
-| `SHA1(Message, Salt?)` | SHA-1. 20 bytes. `Salt` is added to the end of the message. |
+| `SHA2.SHA224(Message, AsHex?)` | SHA-224. 28 bytes. |
+| `SHA2.SHA256(Message, AsHex?)` | SHA-256. 32 bytes. |
+| `SHA2.SHA384(Message, AsHex?)` | SHA-384. 48 bytes. |
+| `SHA2.SHA512(Message, AsHex?)` | SHA-512. 64 bytes. |
+| `SHA3.SHA3_224(Message, AsHex?)` | SHA3-224. 28 bytes. |
+| `SHA3.SHA3_256(Message, AsHex?)` | SHA3-256. 32 bytes. |
+| `SHA3.SHA3_384(Message, AsHex?)` | SHA3-384. 48 bytes. |
+| `SHA3.SHA3_512(Message, AsHex?)` | SHA3-512. 64 bytes. |
+| `SHA3.SHAKE128(Message, OutputBytes, AsHex?)` | SHAKE128, `OutputBytes` long. |
+| `SHA3.SHAKE256(Message, OutputBytes, AsHex?)` | SHAKE256, `OutputBytes` long. |
+| `Blake3.Digest(Message, Length?, AsHex?)` | BLAKE3. 32 bytes, or `Length`. |
+| `Blake3.DigestKeyed(Message, Key, Length?, AsHex?)` | Keyed BLAKE3. `Key` is 32 bytes. |
+| `Blake3.DeriveKey(Context)` | Gives back a function, `(Material, Length?, AsHex?) -> buffer`, that derives keys for this context. |
+| `Blake2b.Digest(Message, Length?, Key?, AsHex?)` | BLAKE2b. 64 bytes, or `Length` from 1 to 64. `Key` is 1 to 64 bytes. |
+| `MD5(Message, Salt?, AsHex?)` | MD5. 16 bytes. `Salt` is added to the end of the message. |
+| `SHA1(Message, Salt?, AsHex?)` | SHA-1. 20 bytes. `Salt` is added to the end of the message. |
 
 ## MACs and key derivation
 
 | Function | Gives back | What it does |
 | --- | --- | --- |
-| `HMAC(Message, Key, Hash, BlockSize)` | `(string, buffer)` | HMAC with any hash function above. See the [block sizes](/docs/learn/authentication#hmac). |
-| `KeyedHMAC(Key, Hash, BlockSize)` | `(Message) -> (string, buffer)` | HMAC with the key prepared once. Call the function it gives back with each message. See [one key, many messages](/docs/learn/authentication#one-key-many-messages). |
-| `KMAC.KMAC128(Message, Key, Output, Customization?)` | `(string, buffer)` | KMAC128. Writes `buffer.len(Output)` bytes into `Output`, and gives it back. |
-| `KMAC.KMAC256(Message, Key, Output, Customization?)` | `(string, buffer)` | KMAC256, the same way. |
+| `HMAC(Message, Key, Hash, BlockSize, AsHex?)` | `buffer` | HMAC with any hash function above, or your own that takes a buffer and gives back a buffer. See the [block sizes](/docs/learn/authentication#hmac). |
+| `KeyedHMAC(Key, Hash, BlockSize)` | `(Message, AsHex?) -> buffer` | HMAC with the key prepared once. Call the function it gives back with each message. See [one key, many messages](/docs/learn/authentication#one-key-many-messages). |
+| `KMAC.KMAC128(Message, Key, Output, Customization?, AsHex?)` | `buffer` | KMAC128. Writes `buffer.len(Output)` bytes into `Output`, and gives it back, or its hex with `AsHex`. |
+| `KMAC.KMAC256(Message, Key, Output, Customization?, AsHex?)` | `buffer` | KMAC256, the same way. |
 | `HKDF(Secret, Salt?, Info?, Length, Hash, BlockSize, DigestSize)` | `buffer` | HKDF. At most 255 times `DigestSize` bytes. |
 
-All of these are under `Cryptography.Hashing`.
+`AsHex` works the same as on the hashes. All of these are under `Cryptography.Hashing`.
 
 ## Encryption
 
@@ -66,15 +64,15 @@ Under `Cryptography.Encryption`.
 
 | Function | Gives back | What it does |
 | --- | --- | --- |
-| `AEAD.Encrypt(Message, Key, Nonce, ExtraData?, Rounds?, XChaCha?)` | `(Ciphertext: buffer, Tag: buffer)` | ChaCha20-Poly1305. `Key` is 32 bytes, `Nonce` 12, or 24 with `XChaCha` set to `true`. `Rounds` is an even number, 20 by default. |
-| `AEAD.Decrypt(Ciphertext, Key, Nonce, Tag, ExtraData?, Rounds?, XChaCha?)` | `buffer?` | The plaintext, or `nil` if anything was changed or the ciphertext, nonce, tag or extra data has the wrong type or length. |
-| `AEAD.ChaCha20(Data, Key, Nonce, Counter?, Rounds?)` | `buffer` | ChaCha20 on its own, with no tag. `Key` is 16 or 32 bytes, `Nonce` 12. |
-| `AEAD.XChaCha20(Data, Key, Nonce, Counter?, Rounds?)` | `buffer` | XChaCha20 on its own, with no tag. `Nonce` is 24 bytes. |
+| `AEAD.Encrypt(Message, Key, Nonce, ExtraData?, XChaCha?)` | `(Ciphertext: buffer, Tag: buffer)` | ChaCha20-Poly1305. `Key` is 32 bytes, `Nonce` 12, or 24 with `XChaCha` set to `true`. |
+| `AEAD.Decrypt(Ciphertext, Key, Nonce, Tag, ExtraData?, XChaCha?)` | `buffer?` | The plaintext, or `nil` if anything was changed or the ciphertext, nonce, tag or extra data has the wrong type or length. |
+| `AEAD.ChaCha20(Data, Key, Nonce, Counter?)` | `buffer` | ChaCha20 on its own, with no tag. `Key` is 16 or 32 bytes, `Nonce` 12. |
+| `AEAD.XChaCha20(Data, Key, Nonce, Counter?)` | `buffer` | XChaCha20 on its own, with no tag. `Nonce` is 24 bytes. |
 | `AEAD.Poly1305(Message, Key)` | `buffer` | A 16 byte Poly1305 tag. `Key` is 32 bytes, and must never be used twice. |
 | `AES.Encrypt(Message, Key, IV, ExtraData?)` | `(Ciphertext: buffer, Tag: buffer)` | AES-GCM. `Key` is 16, 24 or 32 bytes. `IV` is any length but 0. Use 12. |
 | `AES.Decrypt(Ciphertext, Key, IV, Tag, ExtraData?)` | `buffer?` | The plaintext, or `nil` if anything was changed or the ciphertext, IV, tag or extra data has the wrong type or length. |
 
-`ChaCha20` and `XChaCha20` encrypt and decrypt the same way: running one on its output with the same key and nonce gives the input back.
+Every ChaCha20 function runs 20 rounds. `ChaCha20` and `XChaCha20` encrypt and decrypt the same way: running one on its output with the same key and nonce gives the input back.
 
 ## Ed25519 and X25519
 
@@ -149,6 +147,7 @@ Under `Cryptography.Utilities`.
 | `Base64.Encode(Data)` | `buffer` | Base64 text, as a buffer. |
 | `Base64.Decode(Data)` | `buffer?` | The bytes, or `nil` if it isn't valid Base64. |
 | `Conversions.ToHex(Data)` | `string` | Two hex characters per byte. |
+| `Conversions.ToHexBuffer(Data)` | `buffer` | The same characters, in a buffer. |
 | `Conversions.FromHex(Hex)` | `buffer?` | The bytes, from a string or buffer of even length, or `nil` if it isn't valid hex. |
 | `XOR(Data, Key)` | `buffer` | `Data` combined with `Key`, repeating `Key`. Not encryption. |
 | `Concatenate(...Buffers)` | `buffer` | The buffers joined into one. |

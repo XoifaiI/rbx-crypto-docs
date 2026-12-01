@@ -9,15 +9,19 @@ Use a hash to check that data arrived in one piece, to name data by its contents
 
 ## Hashing a message
 
-Every hash function gives back the hex string, then the bytes as a buffer:
+Every hash function gives back the bytes as a buffer:
 
 ```luau
 local Hashing = Cryptography.Hashing
 
-local Hex: string, Digest: buffer = Hashing.SHA2.SHA256(buffer.fromstring("Hello World"))
+local Digest: buffer = Hashing.SHA2.SHA256(buffer.fromstring("Hello World"))
 ```
 
-If you only want the buffer, skip the hex: `local _, Digest = Hashing.SHA2.SHA256(Message)`. BLAKE3 and BLAKE2b also have `DigestBuffer`, which only gives the buffer and doesn't spend time making the hex.
+To print or store a hash, pass `true` as the last argument. You get the hex in a buffer:
+
+```luau
+local Hex: string = buffer.tostring(Hashing.SHA2.SHA256(Message, true))
+```
 
 ## The hashes
 
@@ -53,8 +57,8 @@ On Roblox, two of these can go through `EncodingService`, which runs as native c
 
 | Hash | When |
 | --- | --- |
-| BLAKE3 | `Digest` and `DigestBuffer` with no length, or a length of 32, on 512 bytes or more. |
-| BLAKE2b | `Digest` and `DigestBuffer` with a length of exactly 32 and no key. |
+| BLAKE3 | `Digest` with no length, or a length of 32, on 512 bytes or more. |
+| BLAKE2b | `Digest` with a length of exactly 32 and no key. |
 
 Everything else runs in Luau. SHA-256, SHA-1 and MD5 run in Luau because it's faster than `EncodingService` and so is BLAKE3 below 512 bytes. The result is the same either way. Outside Roblox, where there's no `EncodingService`, everything runs in Luau, so the library also works in Lune or the Luau command line.
 
@@ -63,8 +67,8 @@ Everything else runs in Luau. SHA-256, SHA-1 and MD5 run in Luau because it's fa
 SHAKE128, SHAKE256 and BLAKE3 can give as many bytes as you ask for:
 
 ```luau
-local _, Bytes: buffer = Hashing.SHA3.SHAKE256(Message, 100)  -- 100 bytes
-local _, Long: buffer = Hashing.Blake3.Digest(Message, 64)     -- 64 bytes
+local Bytes: buffer = Hashing.SHA3.SHAKE256(Message, 100)  -- 100 bytes
+local Long: buffer = Hashing.Blake3.Digest(Message, 64)     -- 64 bytes
 ```
 
 Asking BLAKE3 for a longer output gives the shorter one plus more bytes: the first 32 bytes of a 64 byte BLAKE3 hash are the 32 byte hash.

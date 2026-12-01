@@ -43,7 +43,7 @@ local Hashing = Cryptography.Hashing
 local Concatenate = Cryptography.Utilities.Concatenate
 
 local DeriveSessionKey = Hashing.Blake3.DeriveKey(buffer.fromstring("MyGame 2025-01-01 session key"))
-local _, SessionKey: buffer = DeriveSessionKey(Concatenate(SharedSecret, ClientPublicKey, ServerPublicKey), 32)
+local SessionKey: buffer = DeriveSessionKey(Concatenate(SharedSecret, ClientPublicKey, ServerPublicKey), 32)
 ```
 
 Both sides must put the public keys in the same order. Then use `SessionKey` with [ChaCha20-Poly1305](/docs/learn/encryption).

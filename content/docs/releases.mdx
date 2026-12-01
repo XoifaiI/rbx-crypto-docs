@@ -5,6 +5,39 @@ description: What changed in each version of rbx-cryptography, and what you have
 
 `+` is new, `~` works differently now, `-` is gone, `!` is something to know before you upgrade.
 
+## 5.1.0
+
+```diff
++ HKDF is up to 1.9x faster
++ CSPRNG RandomString is up to 1.8x faster
++ BLAKE3 is about 63% faster
++ SHA-1 is about 51% faster
++ MD5 is about 36% faster
++ KeyedHMAC is about 35% faster
++ SHA-256/224 is about 28% faster
++ Ed25519 public key is about 26% faster
++ AES-GCM decrypt is about 26% faster
++ FromHex is about 25% faster
++ Ed25519 sign is about 22% faster
++ HMAC is about 18% faster
++ SHA-512/384 is about 15% faster
++ SHA3/SHAKE is about 15% faster
++ BLAKE2b is about 15% faster
++ ML-DSA verify is about 15% faster
++ ML-DSA sign is about 12% faster
++ ML-DSA key generation is about 11% faster
++ Ed25519 verify is about 9% faster
+
++ Added Conversions.ToHexBuffer
++ Loading everything uses about 1.5 MB instead of 2.4 MB
++ AES-GCM and Base64 build their tables on first use
+- Rounds param on AEAD and ChaCha20, always 20 rounds
+- Blake3.DigestBuffer and Blake2b.DigestBuffer, use Digest
++ Hashes, HMAC, KeyedHMAC and KMAC return a buffer, pass true for hex
++ HMAC's fifth param is AsHex
++ Hash functions given to HMAC, KeyedHMAC and HKDF must return a buffer
+```
+
 ## 5.0.0
 
 ```diff

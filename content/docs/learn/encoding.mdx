@@ -27,6 +27,8 @@ local Hex: string = Conversions.ToHex(Key)       -- two characters per byte
 local Bytes: buffer? = Conversions.FromHex(Hex)  -- back to bytes
 ```
 
+`Conversions.ToHexBuffer(Key)` gives the same characters in a buffer, which skips making a string.
+
 `FromHex` takes a string or a buffer of an even length, and gives `nil` for anything else. Hex is twice the size of the bytes, so Base64 is smaller, but hex is easier to read.
 
 ## Joining buffers

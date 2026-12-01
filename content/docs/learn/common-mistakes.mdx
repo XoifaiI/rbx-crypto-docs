@@ -45,7 +45,7 @@ See [Encryption](/docs/learn/encryption#when-decrypting-fails).
 
 ```luau
 -- Wrong: two buffers are only == when they're the same buffer, so this is always false
-local _, Expected: buffer = Hashing.HMAC(Message, Key, Hashing.SHA2.SHA256, 64)
+local Expected: buffer = Hashing.HMAC(Message, Key, Hashing.SHA2.SHA256, 64)
 if Expected == ReceivedMac then
 	Accept(Message)
 end
@@ -53,7 +53,7 @@ end
 
 ```luau
 -- Right: compare the bytes, in constant time
-local _, Expected: buffer = Hashing.HMAC(Message, Key, Hashing.SHA2.SHA256, 64)
+local Expected: buffer = Hashing.HMAC(Message, Key, Hashing.SHA2.SHA256, 64)
 if Utilities.CtCompare(Expected, ReceivedMac) then
 	Accept(Message)
 end
@@ -61,17 +61,17 @@ end
 
 Comparing the hex strings with `==` works, but it stops at the first character that differs, which tells an attacker how much of their guess was right. See [Message authentication](/docs/learn/authentication#checking-a-mac).
 
-## Using the hex where a buffer goes
+## Using the hex where the bytes go
 
 ```luau
--- Wrong: a hash gives the hex string first, and that's what Key gets
-local Key = Hashing.SHA2.SHA256(Secret)
-AEAD.Encrypt(Message, Key, Nonce) -- errors: Key must be a buffer
+-- Wrong: with true, a hash gives its hex, 64 characters, not its 32 bytes
+local Key = Hashing.SHA2.SHA256(Secret, true)
+AEAD.Encrypt(Message, Key, Nonce) -- errors: Key must be exactly 32 bytes long, got 64 bytes
 ```
 
 ```luau
--- Right: take the second value, the buffer
-local _, Key: buffer = Hashing.SHA2.SHA256(Secret)
+-- Right: leave out true, and the hash gives its bytes
+local Key: buffer = Hashing.SHA2.SHA256(Secret)
 ```
 
 See [Hashing](/docs/learn/hashing#hashing-a-message).
@@ -112,7 +112,7 @@ if not SharedSecret then
 	return -- not a usable public key
 end
 
-local _, SessionKey: buffer = DeriveSessionKey(Concatenate(SharedSecret, ClientPublicKey, ServerPublicKey), 32)
+local SessionKey: buffer = DeriveSessionKey(Concatenate(SharedSecret, ClientPublicKey, ServerPublicKey), 32)
 AEAD.Encrypt(Message, SessionKey, Nonce)
 ```
 
@@ -131,12 +131,12 @@ Anything a client can see, an exploiter can read. Keep secret keys on the server
 
 ```luau
 -- Wrong: someone can make a second file with the same MD5
-local Hex: string = Hashing.MD5(SaveData)
+local Digest: buffer = Hashing.MD5(SaveData)
 ```
 
 ```luau
 -- Right
-local Hex: string = Hashing.SHA2.SHA256(SaveData)
+local Digest: buffer = Hashing.SHA2.SHA256(SaveData)
 ```
 
 See [Hashing](/docs/learn/hashing#picking-one).
