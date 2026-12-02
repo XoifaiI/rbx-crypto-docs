@@ -5,6 +5,20 @@ description: What changed in each version of rbx-cryptography, and what you have
 
 `+` is new, `~` works differently now, `-` is gone, `!` is something to know before you upgrade.
 
+## 5.2.0
+
+```diff
++ Every hash has Digest, HMAC, KeyedHMAC and HKDF, like Hashing.SHA2.SHA256.HMAC(Message, Key)
++ Added Cryptography.ClearCaches
++ Added ML_KEM_512, ML_KEM_768 and ML_KEM_1024 names
++ Read only types for the new type solver
++ Library tables are frozen
++ Argument errors point at your code
+- Calling a hash directly, use Digest like Hashing.SHA2.SHA256.Digest(Message)
+- Hashing.HMAC, KeyedHMAC and HKDF, use the hash's own
+- HMAC with custom hash functions
+```
+
 ## 5.1.0
 
 ```diff

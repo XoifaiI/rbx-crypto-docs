@@ -14,33 +14,33 @@ Every hash function gives back the bytes as a buffer:
 ```luau
 local Hashing = Cryptography.Hashing
 
-local Digest: buffer = Hashing.SHA2.SHA256(buffer.fromstring("Hello World"))
+local Digest: buffer = Hashing.SHA2.SHA256.Digest(buffer.fromstring("Hello World"))
 ```
 
 To print or store a hash, pass `true` as the last argument. You get the hex in a buffer:
 
 ```luau
-local Hex: string = buffer.tostring(Hashing.SHA2.SHA256(Message, true))
+local Hex: string = buffer.tostring(Hashing.SHA2.SHA256.Digest(Message, true))
 ```
 
 ## The hashes
 
 | Hash | Function | Digest |
 | --- | --- | --- |
-| SHA-224 | `Hashing.SHA2.SHA224(Message)` | 28 bytes |
-| SHA-256 | `Hashing.SHA2.SHA256(Message)` | 32 bytes |
-| SHA-384 | `Hashing.SHA2.SHA384(Message)` | 48 bytes |
-| SHA-512 | `Hashing.SHA2.SHA512(Message)` | 64 bytes |
-| SHA3-224 | `Hashing.SHA3.SHA3_224(Message)` | 28 bytes |
-| SHA3-256 | `Hashing.SHA3.SHA3_256(Message)` | 32 bytes |
-| SHA3-384 | `Hashing.SHA3.SHA3_384(Message)` | 48 bytes |
-| SHA3-512 | `Hashing.SHA3.SHA3_512(Message)` | 64 bytes |
-| SHAKE128 | `Hashing.SHA3.SHAKE128(Message, OutputBytes)` | Any length you ask for |
-| SHAKE256 | `Hashing.SHA3.SHAKE256(Message, OutputBytes)` | Any length you ask for |
+| SHA-224 | `Hashing.SHA2.SHA224.Digest(Message)` | 28 bytes |
+| SHA-256 | `Hashing.SHA2.SHA256.Digest(Message)` | 32 bytes |
+| SHA-384 | `Hashing.SHA2.SHA384.Digest(Message)` | 48 bytes |
+| SHA-512 | `Hashing.SHA2.SHA512.Digest(Message)` | 64 bytes |
+| SHA3-224 | `Hashing.SHA3.SHA3_224.Digest(Message)` | 28 bytes |
+| SHA3-256 | `Hashing.SHA3.SHA3_256.Digest(Message)` | 32 bytes |
+| SHA3-384 | `Hashing.SHA3.SHA3_384.Digest(Message)` | 48 bytes |
+| SHA3-512 | `Hashing.SHA3.SHA3_512.Digest(Message)` | 64 bytes |
+| SHAKE128 | `Hashing.SHA3.SHAKE128.Digest(Message, OutputBytes)` | Any length you ask for |
+| SHAKE256 | `Hashing.SHA3.SHAKE256.Digest(Message, OutputBytes)` | Any length you ask for |
 | BLAKE3 | `Hashing.Blake3.Digest(Message, Length?)` | 32 bytes, or any length you ask for |
 | BLAKE2b | `Hashing.Blake2b.Digest(Message, Length?, Key?)` | 64 bytes, or 1 to 64 that you ask for |
-| MD5 | `Hashing.MD5(Message, Salt?)` | 16 bytes |
-| SHA-1 | `Hashing.SHA1(Message, Salt?)` | 20 bytes |
+| MD5 | `Hashing.MD5.Digest(Message, Salt?)` | 16 bytes |
+| SHA-1 | `Hashing.SHA1.Digest(Message, Salt?)` | 20 bytes |
 
 ## Picking one
 
@@ -67,7 +67,7 @@ Everything else runs in Luau. SHA-256, SHA-1 and MD5 run in Luau because it's fa
 SHAKE128, SHAKE256 and BLAKE3 can give as many bytes as you ask for:
 
 ```luau
-local Bytes: buffer = Hashing.SHA3.SHAKE256(Message, 100)  -- 100 bytes
+local Bytes: buffer = Hashing.SHA3.SHAKE256.Digest(Message, 100)  -- 100 bytes
 local Long: buffer = Hashing.Blake3.Digest(Message, 64)     -- 64 bytes
 ```
 

@@ -26,7 +26,7 @@ Loading an algorithm compiles its code to native code, which can take a while fo
 
 When `EncodingService` can do the work, the Luau code it replaces never loads at all. BLAKE2b only loads its Luau code the first time you call it with a key or a length `EncodingService` can't do. BLAKE3 loads its Luau code the first time you hash under 512 bytes, use a key, or a different length other than 32.
 
-The groups are read only. Assigning to `Cryptography.Hashing.SHA256` errors, and so does reading an algorithm that doesn't exist.
+Every table the library gives you is frozen. Assigning to `Cryptography.Hashing.SHA2` or `Cryptography.Hashing.SHA2.SHA256` errors, and so does reading an algorithm that doesn't exist in a group.
 
 ## Loading ahead of time
 
@@ -48,6 +48,6 @@ The library runs anywhere Luau runs, like Lune or the Luau command line. Without
 
 ## Updating
 
-Change the version in `wally.toml`, or run `pesde update`, or replace the model with the one from the newest release. Read [Releases](/docs/releases) first: anything you have to change in your code is listed there with a `!`.
+Change the version in `wally.toml`, or run `pesde update`, or replace the model with the one from the newest release. Read [Releases](/docs/releases) first: anything you have to change in your code is listed there.
 
 Next: [Common mistakes](/docs/learn/common-mistakes)

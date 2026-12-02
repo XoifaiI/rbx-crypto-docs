@@ -10,37 +10,25 @@ Encryption with [ChaCha20-Poly1305 or AES-GCM](/docs/learn/encryption) already d
 
 ## HMAC
 
-HMAC turns any hash into a MAC. Give it the message, the key, the hash function and the hash's block size:
+HMAC turns a hash into a MAC. Every hash has one next to its `Digest`. Give it the message and the key:
 
 ```luau
 local Hashing = Cryptography.Hashing
 
 local Key: buffer = Cryptography.Utilities.CSPRNG.RandomBytes(32)
-local Mac: buffer = Hashing.HMAC(Message, Key, Hashing.SHA2.SHA256, 64)
+local Mac: buffer = Hashing.SHA2.SHA256.HMAC(Message, Key)
 ```
 
-| Hash | Block size |
-| --- | --- |
-| SHA-224, SHA-256 | 64 |
-| SHA-384, SHA-512 | 128 |
-| SHA3-224 | 144 |
-| SHA3-256 | 136 |
-| SHA3-384 | 104 |
-| SHA3-512 | 72 |
-| BLAKE3 (`Blake3.Digest`) | 64 |
-| BLAKE2b (`Blake2b.Digest`) | 128 |
-| MD5, SHA-1 | 64 |
+Like a hash, HMAC gives back the MAC's bytes, or its hex with `true` as the third argument.
 
-HMAC with BLAKE3 is the fastest: on Roblox it does about 1,530 MB/s, against about 443 MB/s with SHA-256.
-
-Like a hash, HMAC gives back the MAC's bytes, or its hex with `true` as the fifth argument. Your own hash function works too, if it takes a buffer and gives back a buffer.
+For the fastest MAC, use [keyed BLAKE3](#keyed-blake3) instead.
 
 ## One key, many messages
 
 When you MAC many messages with the same key, `KeyedHMAC` prepares the key once and gives back a function. Call it with each message. It gives the same results as `HMAC`:
 
 ```luau
-local Mac = Hashing.KeyedHMAC(Key, Hashing.SHA2.SHA512, 128)
+local Mac = Hashing.SHA2.SHA512.KeyedHMAC(Key)
 
 local Tag: buffer = Mac(Message)
 ```
@@ -54,7 +42,7 @@ Make the MAC again from the message you got, and compare it with the one that ca
 ```luau
 local Utilities = Cryptography.Utilities
 
-local Expected: buffer = Hashing.HMAC(Message, Key, Hashing.SHA2.SHA256, 64)
+local Expected: buffer = Hashing.SHA2.SHA256.HMAC(Message, Key)
 if not Utilities.CtCompare(Expected, ReceivedMac) then
 	return -- changed, or made without the key
 end
@@ -94,10 +82,10 @@ Hashing.KMAC.KMAC256(Message, Key, Output, buffer.fromstring("chat"))
 
 Use one secret to make separate keys for separate jobs, so a key leaking from one job doesn't give away the others.
 
-HKDF does this with HMAC. Give it the secret, an optional salt, a label for what the key is for, how many bytes you want, and the hash, its block size and its digest size:
+HKDF does this with HMAC. Give it the secret, an optional salt, a label for what the key is for, and how many bytes you want:
 
 ```luau
-local SessionKey: buffer = Hashing.HKDF(SharedSecret, nil, buffer.fromstring("session key"), 32, Hashing.SHA2.SHA256, 64, 32)
+local SessionKey: buffer = Hashing.SHA2.SHA256.HKDF(SharedSecret, nil, buffer.fromstring("session key"), 32)
 ```
 
 HKDF can give at most 255 times the hash's digest size: 8,160 bytes with SHA-256.

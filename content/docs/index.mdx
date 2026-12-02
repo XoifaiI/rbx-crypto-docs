@@ -8,7 +8,7 @@ rbx-cryptography is a cryptography library for Roblox. It hashes, encrypts, sign
 ```luau
 local Cryptography = require(ReplicatedStorage.Cryptography)
 
-local Hex: buffer = Cryptography.Hashing.SHA2.SHA256(buffer.fromstring("Hello World"), true)
+local Hex: buffer = Cryptography.Hashing.SHA2.SHA256.Digest(buffer.fromstring("Hello World"), true)
 print(buffer.tostring(Hex)) -- a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e
 ```
 

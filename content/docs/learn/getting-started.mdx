@@ -9,7 +9,7 @@ Install it with [Wally](https://wally.run):
 
 ```toml title="wally.toml"
 [dependencies]
-Cryptography = "daily3014/cryptography@5.1.0"
+Cryptography = "daily3014/cryptography@5.2.0"
 ```
 
 or with [pesde](https://pesde.dev):
@@ -45,7 +45,7 @@ Press Play, and the hash prints.
 
 Here's what each part does:
 
-- **`Cryptography.Hashing.SHA2.SHA256`** is the SHA-256 function. Every algorithm sits under one of four groups: `Hashing`, `Encryption`, `Verification` and `Utilities`.
+- **`Cryptography.Hashing.SHA2.SHA256.Digest`** is the SHA-256 function. Every algorithm sits under one of four groups: `Hashing`, `Encryption`, `Verification` and `Utilities`.
 - **`buffer.fromstring`** turns a string into a buffer. Every function takes buffers, not strings.
 - **A hash gives back its 32 bytes as a buffer.** Pass them to another function as they are. With `true` as the last argument it gives back the hex instead, 64 characters in a buffer, and `buffer.tostring` turns that into a string to print or store.
 

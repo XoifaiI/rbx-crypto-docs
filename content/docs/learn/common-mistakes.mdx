@@ -45,7 +45,7 @@ See [Encryption](/docs/learn/encryption#when-decrypting-fails).
 
 ```luau
 -- Wrong: two buffers are only == when they're the same buffer, so this is always false
-local Expected: buffer = Hashing.HMAC(Message, Key, Hashing.SHA2.SHA256, 64)
+local Expected: buffer = Hashing.SHA2.SHA256.HMAC(Message, Key)
 if Expected == ReceivedMac then
 	Accept(Message)
 end
@@ -53,7 +53,7 @@ end
 
 ```luau
 -- Right: compare the bytes, in constant time
-local Expected: buffer = Hashing.HMAC(Message, Key, Hashing.SHA2.SHA256, 64)
+local Expected: buffer = Hashing.SHA2.SHA256.HMAC(Message, Key)
 if Utilities.CtCompare(Expected, ReceivedMac) then
 	Accept(Message)
 end
@@ -65,13 +65,13 @@ Comparing the hex strings with `==` works, but it stops at the first character t
 
 ```luau
 -- Wrong: with true, a hash gives its hex, 64 characters, not its 32 bytes
-local Key = Hashing.SHA2.SHA256(Secret, true)
+local Key = Hashing.SHA2.SHA256.Digest(Secret, true)
 AEAD.Encrypt(Message, Key, Nonce) -- errors: Key must be exactly 32 bytes long, got 64 bytes
 ```
 
 ```luau
 -- Right: leave out true, and the hash gives its bytes
-local Key: buffer = Hashing.SHA2.SHA256(Secret)
+local Key: buffer = Hashing.SHA2.SHA256.Digest(Secret)
 ```
 
 See [Hashing](/docs/learn/hashing#hashing-a-message).
@@ -131,12 +131,12 @@ Anything a client can see, an exploiter can read. Keep secret keys on the server
 
 ```luau
 -- Wrong: someone can make a second file with the same MD5
-local Digest: buffer = Hashing.MD5(SaveData)
+local Digest: buffer = Hashing.MD5.Digest(SaveData)
 ```
 
 ```luau
 -- Right
-local Digest: buffer = Hashing.SHA2.SHA256(SaveData)
+local Digest: buffer = Hashing.SHA2.SHA256.Digest(SaveData)
 ```
 
 See [Hashing](/docs/learn/hashing#picking-one).
