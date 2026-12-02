@@ -23,7 +23,7 @@ local Key: buffer = CSPRNG.RandomBytes(32)
 | `RandomString(Length, AsBuffer?)` | `Length` random characters from `$` to `z`, as a string, or a buffer if `AsBuffer` is `true`. |
 | `MakeRandomString(Characters)` | A function like `RandomString` that picks from your own characters. |
 
-`RandomInt` picks every number in its range equally often. A range can hold up to 2^32 numbers.
+`RandomInt` picks every number in its range equally often. A range can hold up to 2^53 numbers.
 
 ## Strings from your own characters
 

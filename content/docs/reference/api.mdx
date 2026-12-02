@@ -74,7 +74,7 @@ Under `Cryptography.Encryption`.
 | `AEAD.ChaCha20(Data, Key, Nonce, Counter?)` | `buffer` | ChaCha20 on its own, with no tag. `Key` is 16 or 32 bytes, `Nonce` 12. |
 | `AEAD.XChaCha20(Data, Key, Nonce, Counter?)` | `buffer` | XChaCha20 on its own, with no tag. `Nonce` is 24 bytes. |
 | `AEAD.Poly1305(Message, Key)` | `buffer` | A 16 byte Poly1305 tag. `Key` is 32 bytes, and must never be used twice. |
-| `AES.Encrypt(Message, Key, IV, ExtraData?)` | `(Ciphertext: buffer, Tag: buffer)` | AES-GCM. `Key` is 16, 24 or 32 bytes. `IV` is any length but 0. Use 12. |
+| `AES.Encrypt(Message, Key, IV, ExtraData?)` | `(Ciphertext: buffer, Tag: buffer)` | AES-GCM. `Key` is 16, 24 or 32 bytes. `IV` is at least 8 bytes. Use 12. |
 | `AES.Decrypt(Ciphertext, Key, IV, Tag, ExtraData?)` | `buffer?` | The plaintext, or `nil` if anything was changed or the ciphertext, IV, tag or extra data has the wrong type or length. |
 
 Every ChaCha20 function runs 20 rounds. `ChaCha20` and `XChaCha20` encrypt and decrypt the same way: running one on its output with the same key and nonce gives the input back.
@@ -101,7 +101,7 @@ Under `Cryptography.Verification.MlKEM`. `MLKEM_512`, `MLKEM_768` and `MLKEM_102
 | --- | --- | --- |
 | `GenerateKeys()` | `(PublicKey: buffer, SecretKey: buffer)` | A key pair from the random number generator. |
 | `KeyGen(D, Z)` | `(PublicKey: buffer, SecretKey: buffer)` | A key pair from two 32 byte seeds. |
-| `Encapsulate(Message, PublicKey)` | `(Ciphertext: buffer?, SharedSecret: buffer?)` | `Message` is 32 random bytes. Both are `nil` if `PublicKey` is the wrong length or not a valid key. |
+| `Encapsulate(PublicKey)` | `(Ciphertext: buffer?, SharedSecret: buffer?)` | Uses fresh random bytes from the library's generator. Both are `nil` if `PublicKey` is the wrong length or not a valid key. |
 | `Decapsulate(Ciphertext, SecretKey)` | `buffer?` | The shared secret. A changed ciphertext gives a different secret, not an error. `nil` if the ciphertext is the wrong length. |
 | `ValidateDecapsulationKey(SecretKey)` | `boolean` | Whether a secret key is undamaged. |
 
@@ -121,7 +121,6 @@ Under `Cryptography.Verification.MlDSA`. `ML_DSA_44`, `ML_DSA_65` and `ML_DSA_87
 | `KeyGen(Seed, PublicKey, SecretKey)` | Writes a key pair from a 32 byte seed into two buffers of `PubKeyByteLen` and `SecKeyByteLen` bytes. |
 | `Sign(Message, Random, SecretKey, Context, Signature)` | Writes a signature into `Signature`, a buffer of `SigByteLen` bytes. `Random` is 32 bytes, all zeros to sign the same way every time. `Context` is up to 255 bytes. Gives `false` if it couldn't sign. |
 | `Verify(Message, PublicKey, Context, Signature)` | Gives back whether the signature is valid for this message, key and context. `false` for arguments of the wrong type or length, but `Context` must be a buffer. |
-| `SignInternal(MessagePrime, Random, SecretKey, Signature)` | FIPS 204's internal signing, on an already encoded message. |
 | `SignMu(Mu, Random, SecretKey, Signature)` | Signs a 64 byte message representative you computed yourself. |
 | `PubKeyByteLen`, `SecKeyByteLen`, `SigByteLen` | The sizes of a public key, a secret key and a signature. |
 | `KeygenSeedByteLen`, `SigningSeedByteLen` | The sizes of `Seed` and `Random`, 32 bytes each. |

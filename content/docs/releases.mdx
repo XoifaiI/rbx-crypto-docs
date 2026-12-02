@@ -5,6 +5,15 @@ description: What changed in each version of rbx-cryptography, and what you have
 
 `+` is new, `~` works differently now, `-` is gone, `!` is something to know before you upgrade.
 
+## 5.2.1
+
+```diff
++ CSPRNG.RandomInt takes ranges of up to 2^53 numbers
++ ML-KEM Encapsulate makes its own randomness
+! ML-KEM Encapsulate(Message, PublicKey) is now Encapsulate(PublicKey)
+! AES.Encrypt enforces IVs over 8 bytes
+```
+
 ## 5.2.0
 
 ```diff

@@ -24,7 +24,7 @@ Only numbers that change what you do are here. Passing a value outside one error
 | ChaCha20-Poly1305 key | Exactly 32 bytes. |
 | ChaCha20-Poly1305 nonce | Exactly 12 bytes, or 24 with XChaCha20. |
 | AES key | 16, 24 or 32 bytes. |
-| AES IV | At least 1 byte. |
+| AES IV | At least 8 bytes. |
 | A tag | 16 bytes. Both `Decrypt` functions give `nil` for any other length. |
 | Messages with one key and random 12 byte nonces | Change the key before 2^32. |
 
@@ -41,7 +41,7 @@ Only numbers that change what you do are here. Passing a value outside one error
 
 | | Limit |
 | --- | --- |
-| A `RandomInt` range | At most 2^32 numbers. |
+| A `RandomInt` range | At most 2^53 numbers. |
 | `RandomHex` length | An even number. |
 | `RandomBytes` count | A whole number above 0. |
 
