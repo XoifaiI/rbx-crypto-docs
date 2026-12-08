@@ -5,6 +5,27 @@ description: What changed in each version of rbx-cryptography, and what you have
 
 `+` is new, `~` works differently now, `-` is gone, `!` is something to know before you upgrade.
 
+## 5.2.2
+
+```diff
++ Keyed BLAKE2b is about 2x as fast on short messages and 17% faster on long ones
++ KMAC is about 1.9x as fast on short messages and 20% faster on long ones
++ Ed25519 sign is about 66% faster, public key 57% and verify 44%
++ X25519 public key is about 57% faster, and exchange 43%
++ ML-DSA verify is 40 to 55% faster, sign about 38% and key generation 25 to 31%
++ Poly1305 is about 50% faster on short messages
++ BLAKE3 is about 30% faster on short messages and 7% on long ones
++ HMAC is 11 to 29% faster on short messages
++ SHA3 and SHAKE are about 20% faster
++ SHA-512 and SHA-384 are about 18% faster
++ BLAKE2b is about 15% faster
++ AES-GCM is about 11% faster on short messages and 6% on long ones
++ ML-KEM is about 10% faster
++ ChaCha20-Poly1305 is about 5% faster on short messages
+```
+
+Percentages are the library's Luau code timed natively against 5.2.1.
+
 ## 5.2.1
 
 ```diff

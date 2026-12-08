@@ -35,7 +35,7 @@ export const TESTS: Test[] = [
     input: "50 KB",
     bytes: KB_50,
     rows: [
-      row("rbx-cryptography", 273.85),
+      row("rbx-cryptography", 232.08),
       row("HashLib", 1166.03),
       row("CryptographyService", 1053.2),
       row("Dekkonot", 2144.74),
@@ -46,7 +46,7 @@ export const TESTS: Test[] = [
     input: "50 KB",
     bytes: KB_50,
     rows: [
-      row("rbx-cryptography", 267.65),
+      row("rbx-cryptography", 223.04),
       row("HashLib", 2137.03),
       row("CryptographyService", 14525.1),
     ],
@@ -57,7 +57,7 @@ export const TESTS: Test[] = [
     bytes: KB_50,
     rows: [
       row("rbx-cryptography", 40.62),
-      row("rbx-cryptography Luau", 165.62),
+      row("rbx-cryptography Luau", 144.02),
       row("CryptographyService", 2371.05),
       row("Dekkonot", 705.89),
     ],
@@ -68,7 +68,7 @@ export const TESTS: Test[] = [
     bytes: KB_50,
     rows: [
       row("rbx-cryptography", 21.01),
-      row("rbx-cryptography Luau", 47.09),
+      row("rbx-cryptography Luau", 40.01),
     ],
   },
   {
@@ -88,8 +88,8 @@ export const TESTS: Test[] = [
     input: "50 KB",
     bytes: KB_50,
     rows: [
-      row("rbx-cryptography KMAC-128", 130.08),
-      row("rbx-cryptography KMAC-256", 155.89),
+      row("rbx-cryptography KMAC-128", 108.4),
+      row("rbx-cryptography KMAC-256", 129.91),
     ],
   },
   {
@@ -119,7 +119,7 @@ export const TESTS: Test[] = [
     input: "50 KB",
     bytes: KB_50,
     rows: [
-      row("rbx-cryptography", 291.03),
+      row("rbx-cryptography", 254.56),
       row("RobloxGamerPro200007 (CTR, no authentication)", 928.06),
     ],
   },
@@ -149,47 +149,47 @@ export const TESTS: Test[] = [
     name: "Ed25519",
     input: "64 byte message",
     rows: [
-      row("rbx-cryptography public key", 23.52),
-      row("rbx-cryptography sign", 27.81),
-      row("rbx-cryptography verify", 89.9),
+      row("rbx-cryptography public key", 14.98),
+      row("rbx-cryptography sign", 16.75),
+      row("rbx-cryptography verify", 52.43),
     ],
   },
   {
     name: "X25519 exchange",
     rows: [
-      row("rbx-cryptography", 104.19),
+      row("rbx-cryptography", 54.86),
       row("Orbit", 269.95),
     ],
   },
   {
     name: "ML-KEM key generation",
     rows: [
-      row("rbx-cryptography ML-KEM-512", 14.16),
-      row("rbx-cryptography ML-KEM-1024", 24.22),
+      row("rbx-cryptography ML-KEM-512", 9.87),
+      row("rbx-cryptography ML-KEM-1024", 17.02),
       row("techs-sus ML-KEM-1024", 23135.31),
     ],
   },
   {
     name: "ML-KEM encapsulate",
     rows: [
-      row("rbx-cryptography ML-KEM-512", 10.87),
-      row("rbx-cryptography ML-KEM-1024", 19.21),
+      row("rbx-cryptography ML-KEM-512", 6.88),
+      row("rbx-cryptography ML-KEM-1024", 13.46),
       row("techs-sus ML-KEM-1024", 25558.18),
     ],
   },
   {
     name: "ML-KEM decapsulate",
     rows: [
-      row("rbx-cryptography ML-KEM-512", 17.49),
-      row("rbx-cryptography ML-KEM-1024", 29.24),
+      row("rbx-cryptography ML-KEM-512", 9.9),
+      row("rbx-cryptography ML-KEM-1024", 19.58),
       row("techs-sus ML-KEM-1024", 28876.15),
     ],
   },
   {
     name: "ML-DSA key generation",
     rows: [
-      row("rbx-cryptography ML-DSA-44", 31.87),
-      row("rbx-cryptography ML-DSA-87", 62.93),
+      row("rbx-cryptography ML-DSA-44", 20.9),
+      row("rbx-cryptography ML-DSA-87", 41.16),
       row("techs-sus ML-DSA-87", 130538.7),
     ],
   },
@@ -198,8 +198,8 @@ export const TESTS: Test[] = [
     input: "64 byte message",
     note: "Signing retries a varying number of times, so every row signs a message that needs one attempt.",
     rows: [
-      row("rbx-cryptography ML-DSA-44", 55.36),
-      row("rbx-cryptography ML-DSA-87", 97.09),
+      row("rbx-cryptography ML-DSA-44", 36.12),
+      row("rbx-cryptography ML-DSA-87", 65.36),
       row("techs-sus ML-DSA-87", 191468.8),
     ],
   },
@@ -207,8 +207,8 @@ export const TESTS: Test[] = [
     name: "ML-DSA verify",
     input: "64 byte message",
     rows: [
-      row("rbx-cryptography ML-DSA-44", 25.04),
-      row("rbx-cryptography ML-DSA-87", 43.8),
+      row("rbx-cryptography ML-DSA-44", 13.98),
+      row("rbx-cryptography ML-DSA-87", 21.69),
       row("techs-sus ML-DSA-87", 136208.91),
     ],
   },
